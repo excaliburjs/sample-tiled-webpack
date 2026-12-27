@@ -9,7 +9,7 @@ import tilesetPath from '../img/Solaria Demo Pack Update 03/Solaria Demo Pack Up
 import { Player } from './player';
 
 export const Resources = {
-    HeroSpriteSheetPng: new ImageSource(heroPath, false, ImageFiltering.Pixel),
+    HeroSpriteSheetPng: new ImageSource(heroPath, { filtering: ImageFiltering.Pixel }),
     TiledMap: new TiledResource('./res/first-level.tmx', {
         entityClassNameFactories: {
             player: (props) => {
