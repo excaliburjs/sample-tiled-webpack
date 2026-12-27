@@ -23,86 +23,20 @@ export class Player extends ex.Actor {
             }
         });
 
-        const leftIdle = new ex.Animation({
-            frames: [
-                {graphic: playerSpriteSheet.getSprite(0, 1) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(1, 1) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(2, 1) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(3, 1) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-            ]
-        })
-        this.graphics.add('left-idle', leftIdle);
-
-        const rightIdle = new ex.Animation({
-            frames: [
-                {graphic: playerSpriteSheet.getSprite(0, 2) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(1, 2) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(2, 2) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(3, 2) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-            ]
-        })
-        this.graphics.add('right-idle', rightIdle);
-
-
-        const upIdle = new ex.Animation({
-            frames: [
-                {graphic: playerSpriteSheet.getSprite(0, 3) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(1, 3) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(2, 3) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(3, 3) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-            ]
-        })
-        this.graphics.add('up-idle', upIdle);
-
-        const downIdle = new ex.Animation({
-            frames: [
-                {graphic: playerSpriteSheet.getSprite(0, 0) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(1, 0) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(2, 0) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(3, 0) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-            ]
-        })
-        this.graphics.add('down-idle', downIdle);
-
-        const leftWalk = new ex.Animation({
-            frames: [
-                {graphic: playerSpriteSheet.getSprite(0, 5) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(1, 5) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(2, 5) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(3, 5) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-            ]
-        })
-        this.graphics.add('left-walk', leftWalk);
-
-        const rightWalk = new ex.Animation({
-            frames: [
-                {graphic: playerSpriteSheet.getSprite(0, 6) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(1, 6) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(2, 6) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(3, 6) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-            ]
-        });
-        this.graphics.add('right-walk', rightWalk);
-
-        const upWalk = new ex.Animation({
-            frames: [
-                {graphic: playerSpriteSheet.getSprite(0, 7) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(1, 7) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(2, 7) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(3, 7) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-            ]
-        });
-        this.graphics.add('up-walk', upWalk);
-
-        const downWalk = new ex.Animation({
-            frames: [
-                {graphic: playerSpriteSheet.getSprite(0, 4) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(1, 4) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(2, 4) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-                {graphic: playerSpriteSheet.getSprite(3, 4) as ex.Sprite, duration: Config.PlayerFrameSpeed},
-            ]
-        });
-        this.graphics.add('down-walk', downWalk);
+        // sprite sheet rows: 0 down, 1 left, 2 right, 3 up for idle; 4 down, 5 left, 6 right, 7 up for walk
+        const animations: [string, number][] = [
+            ['down-idle', 0], ['left-idle', 1], ['right-idle', 2], ['up-idle', 3],
+            ['down-walk', 4], ['left-walk', 5], ['right-walk', 6], ['up-walk', 7]
+        ];
+        for (const [name, row] of animations) {
+            const animation = new ex.Animation({
+                frames: [0, 1, 2, 3].map((column) => ({
+                    graphic: playerSpriteSheet.getSprite(column, row),
+                    duration: Config.PlayerFrameSpeed
+                }))
+            });
+            this.graphics.add(name, animation);
+        }
     }
 
     onPreUpdate(engine: ex.Engine, elapsedMs: number): void {
