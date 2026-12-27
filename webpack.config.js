@@ -39,10 +39,10 @@ module.exports = {
             },
             {
                 test: /\.(png|jpg|bmp|wav|mp3|tmx|tsx)$/,
-                loader: 'file-loader',
-                options: {
-                    name: '[path][name].[ext]',
-                    context: path.resolve(__dirname)
+                type: 'asset/resource',
+                generator: {
+                    // preserve the original directory structure, e.g. img/Solaria .../Hero 01.png
+                    filename: '[path][name][ext]'
                 }
             }
         ]
